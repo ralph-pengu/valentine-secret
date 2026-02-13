@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Secret</title>
+
+<!-- Pacifico Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Calibri', cursive;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a, #720026);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.lock-screen {
+  text-align: center;
+  z-index: 2;
+}
+
+.lock-icon {
+  font-size: 70px;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.message {
+  font-size: 22px;
+  opacity: 0.9;
+}
+
+.sweet-message {
+  position: absolute;
+  text-align: center;
+  font-size: 32px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  text-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+/* Floating hearts & flowers */
+.floating {
+  position: absolute;
+  font-size: 32px;
+  animation: floatUp 2s ease-out forwards;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-200px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Exit button */
+.exit-btn {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid white;
+  color: white;
+  padding: 8px 18px;
+  cursor: pointer;
+  border-radius: 25px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.exit-btn:hover {
+  background: white;
+  color: #f3779a;
+  transform: scale(1.1);
+}
+
+/* Next button */
+.next-btn {
+  position: absolute;
+  bottom: 40px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  background: white;
+  color: #f77b9e;
+  opacity: 0;
+  transition: 0.5s;
+  transform: translateY(20px);
+}
+
+.next-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.next-btn:hover {
+  background: #ffe0e6;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<button class="exit-btn" onclick="exitScreen()">Exit</button>
+
+<div class="lock-screen">
+  <div class="lock-icon">🔒</div>
+  <div class="message">
+    This Valentine message is locked 💌<br>
+    Tap anywhere to unlock it ❤️
+  </div>
+</div>
+
+<div class="sweet-message" id="sweetMessage">
+  You didn’t just unlock this message… 💖<br>
+  You unlocked my whole heart <br>
+  ILOVEYOUUU SOMUCHIIEE MY AUDREY🌹❤️
+</div>
+
+<button class="next-btn" id="nextBtn" onclick="goNext()">Next ➜</button>
+
+<script>
+let clickCount = 0;
+const music = document.getElementById("bgMusic");
+
+/* Play music on first interaction */
+document.body.addEventListener("click", function () {
+  music.play().then(() => {
+    console.log("Music started");
+  }).catch(error => {
+    console.log("Playback blocked:", error);
+  });
+}, { once: true });
+
+document.body.addEventListener("click", function(e) {
+
+  if (e.target.classList.contains("exit-btn") ||
+      e.target.classList.contains("next-btn")) return;
+
+  clickCount++;
+
+  const element = document.createElement("div");
+  element.classList.add("floating");
+
+  const emojis = ["❤️", "🌹"];
+  element.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+  element.style.left = Math.random() * window.innerWidth + "px";
+  element.style.top = Math.random() * window.innerHeight + "px";
+
+  document.body.appendChild(element);
+
+  setTimeout(() => {
+    element.remove();
+  }, 2000);
+
+  if (clickCount >= 8) {
+    document.querySelector(".lock-screen").style.display = "none";
+    document.getElementById("sweetMessage").style.opacity = "1";
+    document.getElementById("nextBtn").classList.add("show");
+  }
+});
+
+/* Smooth Fade Out */
+function fadeOutMusic() {
+  let fade = setInterval(() => {
+    if (music.volume > 0.05) {
+      music.volume -= 0.05;
+    } else {
+      music.pause();
+      music.currentTime = 0;
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+function exitScreen() {
+  fadeOutMusic();
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 1200);
+}
+
+function goNext() {
+  fadeOutMusic();
+  setTimeout(() => {
+    window.location.href = "flower.html";
+  }, 1200);
+}
+</script>
+
+</body>
+</html>
